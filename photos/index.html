@@ -118,7 +118,7 @@
   </head>
   <body>
     <div class="container">
-      <a class="back" id="top-back" href="../letters/">← Back</a>
+      <a class="back" id="top-back" href="https://ww2-winn.org/letters/">← Back</a>
       <h1>Add a Photo</h1>
       <div class="subtitle">Share a picture of someone from the letters</div>
 
@@ -165,11 +165,11 @@
 
       <div id="thanks-panel" class="card hidden">
         <p>Thank you for the photo. We’ll review it before adding it to the site, and we’ll be in touch if we need anything else.</p>
-        <a class="btn" id="return-btn" href="../letters/">Return</a>
+        <a class="btn" id="return-btn" href="https://ww2-winn.org/letters/">Return</a>
       </div>
 
       <div class="nav-links">
-        <a href="../letters/">Letters</a> ·
+        <a href="https://ww2-winn.org/letters/">Letters</a> ·
         <a href="../stories/">Add to the Story</a> ·
         <a href="../">Home</a>
       </div>
@@ -186,7 +186,7 @@
   function safeReturnUrl() {
     var params = new URLSearchParams(location.search);
     var from = params.get("from") || "";
-    var lettersBase = "../letters/";
+    var lettersBase = "https://ww2-winn.org/letters/";
 
     function sitePrefix() {
       if (location.pathname === "/willwinn" || location.pathname.indexOf("/willwinn/") === 0) {
@@ -212,6 +212,11 @@
         var prefix = sitePrefix();
         if (prefix && path.indexOf(prefix + "/") !== 0 && path.indexOf("/letters/") === 0) {
           path = prefix + path;
+        }
+        // Letters and manuscript now live on ww2-winn.org
+        var bare = prefix && path.indexOf(prefix + "/") === 0 ? path.slice(prefix.length) : path;
+        if (/^\/(letters|manuscript)(\/|$)/.test(bare)) {
+          return "https://ww2-winn.org" + bare;
         }
         return path;
       }

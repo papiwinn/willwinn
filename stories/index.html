@@ -112,7 +112,7 @@
   </head>
   <body>
     <div class="container">
-      <a class="back" id="top-back" href="../letters/">← Back</a>
+      <a class="back" id="top-back" href="https://ww2-winn.org/letters/">← Back</a>
       <h1>Add to the Story</h1>
       <div class="subtitle">Share what you know about someone in the letters</div>
 
@@ -151,13 +151,13 @@
 
       <div id="thanks-panel" class="card hidden">
         <p>We are grateful for your entry. Before putting it on the site, we will let you review the text to assure you are satisfied.</p>
-        <a class="btn" id="return-btn" href="../letters/">Return</a>
+        <a class="btn" id="return-btn" href="https://ww2-winn.org/letters/">Return</a>
       </div>
 
       <div class="nav-links">
-        <a href="../letters/">Letters</a> ·
-        <a href="../letters/people.html">People</a> ·
-        <a href="../letters/those-who-served.html">Those Who Served</a> ·
+        <a href="https://ww2-winn.org/letters/">Letters</a> ·
+        <a href="https://ww2-winn.org/letters/people.html">People</a> ·
+        <a href="https://ww2-winn.org/letters/those-who-served.html">Those Who Served</a> ·
         <a href="../">Home</a>
       </div>
     </div>
@@ -172,7 +172,7 @@
   function safeReturnUrl() {
     var params = new URLSearchParams(location.search);
     var from = params.get("from") || "";
-    var lettersBase = "../letters/";
+    var lettersBase = "https://ww2-winn.org/letters/";
 
     function sitePrefix() {
       // Custom domain or GitHub Pages project path: /willwinn/...
@@ -202,6 +202,11 @@
         // /letters/... on a /willwinn site → /willwinn/letters/...
         if (prefix && path.indexOf(prefix + "/") !== 0 && path.indexOf("/letters/") === 0) {
           path = prefix + path;
+        }
+        // Letters and manuscript now live on ww2-winn.org
+        var bare = prefix && path.indexOf(prefix + "/") === 0 ? path.slice(prefix.length) : path;
+        if (/^\/(letters|manuscript)(\/|$)/.test(bare)) {
+          return "https://ww2-winn.org" + bare;
         }
         return path;
       }
