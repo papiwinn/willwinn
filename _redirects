@@ -1,0 +1,5 @@
+# WWII letters and manuscript moved to https://ww2-winn.org (same paths).
+/letters https://ww2-winn.org/letters/ 301
+/letters/* https://ww2-winn.org/letters/:splat 301
+/manuscript https://ww2-winn.org/manuscript/ 301
+/manuscript/* https://ww2-winn.org/manuscript/:splat 301
